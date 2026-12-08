@@ -1,17 +1,17 @@
 [
   {
-    "slug": "snake-cabra-metal",
-    "name": "6077 Snake cabra metal oro",
+    "slug": "6077-snake-napa-metal-oro",
+    "name": "6077 Snake Napa Metal Oro",
     "price": 1599,
-    "image": "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-2.webp",
+    "image": "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-2.webp",
     "images": [
-      "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-1.webp",
-      "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-2.webp",
-      "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-3.webp",
-      "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-4.webp",
-      "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-5.webp",
-      "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-6.webp",
-      "/images/products/6077-SNAKE-CABRA-METAL-ORO/6077-snake-cabra-metal-oro-7.webp"
+      "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-1.webp",
+      "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-2.webp",
+      "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-3.webp",
+      "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-4.webp",
+      "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-5.webp",
+      "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-6.webp",
+      "/images/products/6077-snake-napa-metal-oro/6077-snake-napa-metal-oro-7.webp"
     ],
     "rating": 5,
     "reviewCount": 8,
@@ -308,51 +308,23 @@
     "category": "sandalias"
   },
   {
-    "slug": "6295-cabra-latte",
-    "name": "6295 Cabra Latte",
+    "slug": "6295-cabra-blanco-nacarado",
+    "name": "6295 Cabra Blanco Nacarado",
     "price": 1599,
-    "image": "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-1.webp",
+    "image": "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-1.webp",
     "images": [
-      "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-1.webp",
-      "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-2.webp",
-      "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-3.webp",
-      "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-4.webp",
-      "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-5.webp",
-      "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-6.webp",
-      "/images/products/6295-CABRA-LATTE/6295-CABRA-LATTE-7.webp"
+      "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-1.webp",
+      "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-2.webp",
+      "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-3.webp",
+      "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-4.webp",
+      "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-5.webp",
+      "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-6.webp",
+      "/images/products/6295-cabra-blanco-nacarado/6295-cabra-blanco-nacarado-7.webp"
     ],
     "rating": 5,
     "reviewCount": 8,
     "sku": "6295",
     "description": "Sandalias de Tacón Alto Marfil con Moño de Brillos y Pulsera al Tobillo",
-    "sizes": [
-      "22",
-      "23",
-      "24",
-      "25",
-      "26",
-      "27"
-    ],
-    "category": "sandalias"
-  },
-  {
-    "slug": "6295-cabra-maquillaje",
-    "name": "6295 Cabra Maquillaje",
-    "price": 1599,
-    "image": "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-1.webp",
-    "images": [
-      "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-1.webp",
-      "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-2.webp",
-      "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-3.webp",
-      "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-4.webp",
-      "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-5.webp",
-      "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-6.webp",
-      "/images/products/6295-CABRA-MAQUILLAJE/6295-CABRA-MAQUILLAJE-7.webp"
-    ],
-    "rating": 5,
-    "reviewCount": 8,
-    "sku": "6295",
-    "description": "Sandalias de Tacón Alto Palo de Rosa con Moño de Brillos y Pulsera al Tobillo",
     "sizes": [
       "22",
       "23",
@@ -560,23 +532,23 @@
     "category": "sandalias"
   },
   {
-    "slug": "6077-perlas-cabra-latte",
-    "name": "6077 Perlas Cabra Latte",
+    "slug": "6077-perlas-cabra-blanco-nacarado",
+    "name": "6077 Perlas Cabra Blanco Nacarado",
     "price": 1599,
-    "image": "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-1.webp",
+    "image": "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-1.webp",
     "images": [
-      "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-1.webp",
-      "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-2.webp",
-      "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-3.webp",
-      "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-4.webp",
-      "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-5.webp",
-      "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-6.webp",
-      "/images/products/6077-PERLAS-CABRA-LATTE/6077-PERLAS-CABRA-LATTE-7.webp"
+      "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-1.webp",
+      "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-2.webp",
+      "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-3.webp",
+      "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-4.webp",
+      "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-5.webp",
+      "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-6.webp",
+      "/images/products/6077-perlas-cabra-blanco-nacarado/6077-perlas-cabra-blanco-nacarado-7.webp"
     ],
     "rating": 5,
     "reviewCount": 0,
     "sku": "6077",
-    "description": "Sandalia de tacón ancho en tono latte con delicados detalles de perlas y tiras ajustables. Un neutro versátil y sofisticado que combina con todo tu guardarropa.",
+    "description": "Sandalia de tacón ancho en tono blanco nacarado con delicados detalles de perlas y tiras ajustables. Un neutro versátil y sofisticado que combina con todo tu guardarropa.",
     "sizes": [
       "22",
       "23",
@@ -1203,18 +1175,18 @@
     "category": "sandalias"
   },
   {
-    "slug": "10188-shantug-nutty",
-    "name": "10188 Shantug Nutty",
+    "slug": "10188-cabra-circon",
+    "name": "10188 Cabra Circón",
     "price": 1899,
-    "image": "/images/products/10188-shantug-nutty/10188-shantug-nutty-1.webp",
+    "image": "/images/products/10188-cabra-circon/10188-cabra-circon-1.webp",
     "images": [
-      "/images/products/10188-shantug-nutty/10188-shantug-nutty-1.webp",
-      "/images/products/10188-shantug-nutty/10188-shantug-nutty-2.webp",
-      "/images/products/10188-shantug-nutty/10188-shantug-nutty-3.webp",
-      "/images/products/10188-shantug-nutty/10188-shantug-nutty-4.webp",
-      "/images/products/10188-shantug-nutty/10188-shantug-nutty-5.webp",
-      "/images/products/10188-shantug-nutty/10188-shantug-nutty-6.webp",
-      "/images/products/10188-shantug-nutty/10188-shantug-nutty-7.webp"
+      "/images/products/10188-cabra-circon/10188-cabra-circon-1.webp",
+      "/images/products/10188-cabra-circon/10188-cabra-circon-2.webp",
+      "/images/products/10188-cabra-circon/10188-cabra-circon-3.webp",
+      "/images/products/10188-cabra-circon/10188-cabra-circon-4.webp",
+      "/images/products/10188-cabra-circon/10188-cabra-circon-5.webp",
+      "/images/products/10188-cabra-circon/10188-cabra-circon-6.webp",
+      "/images/products/10188-cabra-circon/10188-cabra-circon-7.webp"
     ],
     "rating": 0,
     "reviewCount": 0,
@@ -1455,18 +1427,18 @@
     "category": "zapatillas"
   },
   {
-    "slug": "10161-shantug-nuty",
-    "name": "10161 Shantug Nuty",
+    "slug": "10161-shantug-negro",
+    "name": "10161 Shantug Negro",
     "price": 1899,
-    "image": "/images/products/10161-shantug-nuty/10161-shantug-nuty-1.webp",
+    "image": "/images/products/10161-shantug-negro/10161-shantug-negro-1.webp",
     "images": [
-      "/images/products/10161-shantug-nuty/10161-shantug-nuty-1.webp",
-      "/images/products/10161-shantug-nuty/10161-shantug-nuty-2.webp",
-      "/images/products/10161-shantug-nuty/10161-shantug-nuty-3.webp",
-      "/images/products/10161-shantug-nuty/10161-shantug-nuty-4.webp",
-      "/images/products/10161-shantug-nuty/10161-shantug-nuty-5.webp",
-      "/images/products/10161-shantug-nuty/10161-shantug-nuty-6.webp",
-      "/images/products/10161-shantug-nuty/10161-shantug-nuty-7.webp"
+      "/images/products/10161-shantug-negro/10161-shantug-negro-1.webp",
+      "/images/products/10161-shantug-negro/10161-shantug-negro-2.webp",
+      "/images/products/10161-shantug-negro/10161-shantug-negro-3.webp",
+      "/images/products/10161-shantug-negro/10161-shantug-negro-4.webp",
+      "/images/products/10161-shantug-negro/10161-shantug-negro-5.webp",
+      "/images/products/10161-shantug-negro/10161-shantug-negro-6.webp",
+      "/images/products/10161-shantug-negro/10161-shantug-negro-7.webp"
     ],
     "rating": 0,
     "reviewCount": 0,
@@ -1595,18 +1567,18 @@
     "category": "zapatillas"
   },
   {
-    "slug": "10127-charol-maquillaje",
-    "name": "10127 Charol Maquillaje",
+    "slug": "10127-charol-miga",
+    "name": "10127 Charol Miga",
     "price": 1899,
-    "image": "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-1.webp",
+    "image": "/images/products/10127-charol-miga/10127-charol-miga-1.webp",
     "images": [
-      "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-1.webp",
-      "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-2.webp",
-      "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-3.webp",
-      "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-4.webp",
-      "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-5.webp",
-      "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-6.webp",
-      "/images/products/10127-charol-maquillaje/10127-charol-maquillaje-7.webp"
+      "/images/products/10127-charol-miga/10127-charol-miga-1.webp",
+      "/images/products/10127-charol-miga/10127-charol-miga-2.webp",
+      "/images/products/10127-charol-miga/10127-charol-miga-3.webp",
+      "/images/products/10127-charol-miga/10127-charol-miga-4.webp",
+      "/images/products/10127-charol-miga/10127-charol-miga-5.webp",
+      "/images/products/10127-charol-miga/10127-charol-miga-6.webp",
+      "/images/products/10127-charol-miga/10127-charol-miga-7.webp"
     ],
     "rating": 0,
     "reviewCount": 0,
