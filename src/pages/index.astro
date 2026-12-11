@@ -5,13 +5,16 @@ import Collections from '../components/home/Collections.astro';
 import BestSellers from '../components/home/BestSellers.astro';
 import Benefits from '../components/home/Benefits.astro';
 import Reviews from '../components/home/Reviews.astro';
+
+// Beta features (reviews) stay hidden in production until the backend is ready.
+// Set PUBLIC_SHOW_BETA=true in a local .env to see them while developing.
+const showBeta = import.meta.env.PUBLIC_SHOW_BETA === 'true';
 ---
 
-
 <Layout>
-<Hero/>
-<Collections />
-<BestSellers/>
-<Benefits/>
-<Reviews/>
+  <Hero />
+  <Collections />
+  <BestSellers />
+  <Benefits />
+  {showBeta && <Reviews />}
 </Layout>
