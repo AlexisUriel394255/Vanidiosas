@@ -22,6 +22,10 @@ const { product } = Astro.props;
 // Some products have an `images` list, others only a single `image`
 const images = product.images?.length ? product.images : [product.image];
 const details = buildDetails(product);
+
+// Beta features (reviews, login, cart) stay hidden in production until the backend is ready.
+// Set PUBLIC_SHOW_BETA=true in a local .env to see them while developing.
+const showBeta = import.meta.env.PUBLIC_SHOW_BETA === 'true';
 ---
 
 <Layout title={`${product.name} | Vanidiosas by Gonsa`}>
@@ -48,11 +52,13 @@ const details = buildDetails(product);
         <h1 class="font-display text-4xl font-medium leading-tight md:text-5xl">{product.name}</h1>
         <div class="mb-6 mt-4 h-[3px] w-16 bg-sun"></div>
 
-        <!-- Links to the reviews section below (needs id="reviews" there) -->
-        <a href="#reviews" class="mb-6 flex items-center gap-2 text-sm">
-          <span class="tracking-widest text-sun-deep">{'★'.repeat(product.rating)}</span>
-          <span class="text-muted">({product.reviewCount} reseñas)</span>
-        </a>
+        {/* Links to the reviews section below. Hidden until real reviews exist */}
+        {showBeta && (
+          <a href="#reviews" class="mb-6 flex items-center gap-2 text-sm">
+            <span class="tracking-widest text-sun-deep">{'★'.repeat(product.rating)}</span>
+            <span class="text-muted">({product.reviewCount} reseñas)</span>
+          </a>
+        )}
 
         <p class="mb-6 text-3xl font-medium">{formatPrice(product.price)}</p>
 
@@ -61,7 +67,6 @@ const details = buildDetails(product);
         )}
 
         {product.sizes && (
-         
           <ProductPurchase
             client:load
             productName={product.name}
@@ -79,7 +84,7 @@ const details = buildDetails(product);
 
     <!-- Both sections live below the grid, inside the same container -->
     <Recommendations currentSlug={product.slug} category={product.category} />
-    <ProductReviews productSlug={product.slug} />
+    {showBeta && <ProductReviews productSlug={product.slug} />}
 
   </section>
 </Layout>

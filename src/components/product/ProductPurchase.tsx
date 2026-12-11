@@ -14,7 +14,21 @@ type Feedback = { type: 'error' | 'success'; text: string };
 // Read from .env at build time. Digits only, with country code (e.g. 52 + 10 digits for Mexico).
 const WHATSAPP_NUMBER = import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined;
 
-export default function ProductPurchase({ productName, sizes }: Props) {
+// Trust points shown under the button. Fill in only what the client confirms.
+// e.g. 'Envíos a todo México', 'Pago por transferencia', 'Respondemos en minutos'
+const TRUST_ITEMS: string[] = [];
+
+// Send a Lead event to Meta Pixel (no-op if the Pixel is not loaded)
+function trackLead(name: string, slug: string, price: number) {
+  (window as any).fbq?.('track', 'Lead', {
+    content_name: name,
+    content_ids: [slug],
+    value: price,
+    currency: 'MXN',
+  });
+}
+
+export default function ProductPurchase({ productName, sizes, slug, price }: Props) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
@@ -42,15 +56,15 @@ export default function ProductPurchase({ productName, sizes }: Props) {
       `Hola, me interesa el modelo ${productName} en talla ${selectedSize}. ` +
       `${window.location.href}`;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-   
 
+    trackLead(productName, slug, price);
     window.open(url, '_blank', 'noopener,noreferrer');
     setFeedback({ type: 'success', text: 'Abriendo WhatsApp…' });
   }
 
   return (
     <div className="mt-8">
-            <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex items-center justify-between">
         <p className="text-xs font-medium uppercase tracking-[0.22em]">
           Talla {selectedSize && <span className="text-muted">· {selectedSize}</span>}
         </p>
@@ -83,9 +97,20 @@ export default function ProductPurchase({ productName, sizes }: Props) {
           className="flex w-full items-center justify-center gap-2 bg-sun px-9 py-4 text-xs font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#ffd74a]"
         >
           <MessageCircle size={18} />
-          Consultar por WhatsApp
+          Pedir mi talla por WhatsApp
         </button>
       </div>
+
+      {TRUST_ITEMS.length > 0 && (
+        <ul className="mt-4 space-y-1 text-[13px] text-muted">
+          {TRUST_ITEMS.map((item) => (
+            <li key={item} className="flex items-center gap-2">
+              <Check size={14} className="text-sun-deep" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {feedback && (
         <p
