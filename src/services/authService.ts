@@ -29,6 +29,14 @@ export async function login(data: LoginRequest): Promise<LoginResponse> {
   });
 }
 
+// Closes the server session (HttpOnly cookie). The caller clears the local session
+export async function logout(): Promise<void> {
+  // No API yet: there is no server session to close
+  if (!isApiConfigured) return;
+
+  await request<void>("/api/auth/logout", { method: "POST" });
+}
+
 // TEMPORARY: delete this function when the Spring Boot API is ready
 async function mockRegister(data: RegisterRequest): Promise<RegisterResponse> {
   // Simulate network latency
