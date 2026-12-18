@@ -28,18 +28,28 @@ function isCartItem(value: unknown): value is CartItem {
   );
 }
 
+function clampItem(item: CartItem): CartItem {
+  return { ...item, quantity: Math.min(Math.floor(item.quantity), MAX_QUANTITY) };
+}
+
 function decodeCart(raw: string): CartItem[] {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
 
-    return parsed.filter(isCartItem).map((item) => ({
-      ...item,
-      quantity: Math.min(Math.floor(item.quantity), MAX_QUANTITY),
-    }));
+    return parsed.filter(isCartItem).map(clampItem);
   } catch {
     // Corrupted data: start with an empty cart instead of crashing
     return [];
+  }
+}
+
+function decodeBuyNow(raw: string): CartItem | null {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return isCartItem(parsed) ? clampItem(parsed) : null;
+  } catch {
+    return null;
   }
 }
 
@@ -47,6 +57,12 @@ function decodeCart(raw: string): CartItem[] {
 export const $cart = persistentAtom<CartItem[]>("vanidiosas-cart", [], {
   encode: JSON.stringify,
   decode: decodeCart,
+});
+
+// "Buy now" item: goes straight to checkout and never touches the cart
+export const $buyNow = persistentAtom<CartItem | null>("vanidiosas-buy-now", null, {
+  encode: (value) => (value === null ? "" : JSON.stringify(value)),
+  decode: (raw) => (raw === "" ? null : decodeBuyNow(raw)),
 });
 
 // Whether the side panel is open (not saved: it always starts closed)
@@ -107,6 +123,14 @@ export function removeFromCart(slug: string, size: string) {
 
 export function clearCart() {
   $cart.set([]);
+}
+
+export function setBuyNow(item: Omit<CartItem, "quantity">, quantity: number) {
+  $buyNow.set({ ...item, quantity: Math.min(Math.max(quantity, 1), MAX_QUANTITY) });
+}
+
+export function clearBuyNow() {
+  $buyNow.set(null);
 }
 
 export function openCart() {

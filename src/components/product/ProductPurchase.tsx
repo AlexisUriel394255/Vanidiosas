@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { MessageCircle, Check } from 'lucide-react';
+import { Check, Minus, Plus, ShoppingBag } from 'lucide-react';
+import { MAX_QUANTITY, addToCart, openCart, setBuyNow } from '../../stores/cart';
 
 type Props = {
   productName: string;
@@ -11,25 +12,19 @@ type Props = {
 
 type Feedback = { type: 'error' | 'success'; text: string };
 
-// Read from .env at build time. Digits only, with country code (e.g. 52 + 10 digits for Mexico).
-const WHATSAPP_NUMBER = import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined;
-
-// Trust points shown under the button. Fill in only what the client confirms.
-// e.g. 'Envíos a todo México', 'Pago por transferencia', 'Respondemos en minutos'
-const TRUST_ITEMS: string[] = [];
-
-// Send a Lead event to Meta Pixel (no-op if the Pixel is not loaded)
-function trackLead(name: string, slug: string, price: number) {
-  (window as any).fbq?.('track', 'Lead', {
+// Send an AddToCart event to Meta Pixel (no-op if the Pixel is not loaded)
+function trackAddToCart(name: string, slug: string, price: number, quantity: number) {
+  (window as any).fbq?.('track', 'AddToCart', {
     content_name: name,
     content_ids: [slug],
-    value: price,
+    value: price * quantity,
     currency: 'MXN',
   });
 }
 
-export default function ProductPurchase({ productName, sizes, slug, price }: Props) {
+export default function ProductPurchase({ productName, sizes, slug, price, image }: Props) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState(1);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
   function selectSize(size: string) {
@@ -37,29 +32,37 @@ export default function ProductPurchase({ productName, sizes, slug, price }: Pro
     setFeedback(null);
   }
 
-  function handleWhatsApp() {
+  function changeQuantity(next: number) {
+    setQuantity(Math.min(Math.max(next, 1), MAX_QUANTITY));
+  }
+
+  // Returns the size when valid, or null after showing an error
+  function requireSize(): string | null {
     if (!selectedSize) {
       setFeedback({ type: 'error', text: 'Selecciona tu talla para continuar.' });
-      return;
+      return null;
     }
+    return selectedSize;
+  }
 
-    if (!WHATSAPP_NUMBER) {
-      setFeedback({
-        type: 'error',
-        text: 'El WhatsApp de la tienda no está disponible por ahora.',
-      });
-      return;
-    }
+  // Adds to the cart and opens the side panel. No login needed
+  function handleAddToCart() {
+    const size = requireSize();
+    if (!size) return;
 
-    // The page URL lets the shop find the exact model the customer is asking about
-    const message =
-      `Hola, me interesa el modelo ${productName} en talla ${selectedSize}. ` +
-      `${window.location.href}`;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    addToCart({ slug, name: productName, price, image, size }, quantity);
+    trackAddToCart(productName, slug, price, quantity);
+    setFeedback({ type: 'success', text: 'Agregado al carrito.' });
+    openCart();
+  }
 
-    trackLead(productName, slug, price);
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setFeedback({ type: 'success', text: 'Abriendo WhatsApp…' });
+  // Goes straight to the payment page with only this product. The cart is untouched
+  function handleBuyNow() {
+    const size = requireSize();
+    if (!size) return;
+
+    setBuyNow({ slug, name: productName, price, image, size }, quantity);
+    window.location.href = '/checkout?buy=1';
   }
 
   return (
@@ -90,27 +93,50 @@ export default function ProductPurchase({ productName, sizes, slug, price }: Pro
         ))}
       </div>
 
-      <div className="mt-8">
-        <button
-          type="button"
-          onClick={handleWhatsApp}
-          className="flex w-full items-center justify-center gap-2 bg-sun px-9 py-4 text-xs font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#ffd74a]"
-        >
-          <MessageCircle size={18} />
-          Pedir mi talla por WhatsApp
-        </button>
+      <div className="mt-6">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em]">Cantidad</p>
+        <div className="inline-flex items-center border border-[#D9CBA8] bg-white">
+          <button
+            type="button"
+            onClick={() => changeQuantity(quantity - 1)}
+            disabled={quantity <= 1}
+            aria-label="Quitar una unidad"
+            className="flex size-11 items-center justify-center disabled:opacity-40"
+          >
+            <Minus size={16} />
+          </button>
+          <span className="w-12 text-center text-sm" aria-live="polite">
+            {quantity}
+          </span>
+          <button
+            type="button"
+            onClick={() => changeQuantity(quantity + 1)}
+            disabled={quantity >= MAX_QUANTITY}
+            aria-label="Agregar una unidad"
+            className="flex size-11 items-center justify-center disabled:opacity-40"
+          >
+            <Plus size={16} />
+          </button>
+        </div>
       </div>
 
-      {TRUST_ITEMS.length > 0 && (
-        <ul className="mt-4 space-y-1 text-[13px] text-muted">
-          {TRUST_ITEMS.map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <Check size={14} className="text-sun-deep" />
-              {item}
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="mt-8 flex flex-col gap-3">
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          className="flex w-full items-center justify-center gap-2 bg-sun px-9 py-4 text-xs font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#ffd74a]"
+        >
+          Comprar ahora
+        </button>
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="flex w-full items-center justify-center gap-2 border border-ink bg-transparent px-9 py-4 text-xs font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-white"
+        >
+          <ShoppingBag size={18} />
+          Agregar al carrito
+        </button>
+      </div>
 
       {feedback && (
         <p

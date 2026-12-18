@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { login } from "../../services/authService";
 import { ApiError } from "../../services/http";
+import { setUser } from "../../stores/session";
 import Field from "./Field";
 
 type FormValues = {
@@ -17,6 +18,12 @@ const INITIAL_VALUES: FormValues = {
   email: "",
   password: "",
 };
+
+// Only allow redirects to pages of this site (blocks "next=https://evil.com")
+function getSafeNext(): string {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+}
 
 // Pure function: receives the values, returns the errors.
 // On login we only check that the fields are filled: the server decides if they are correct
@@ -39,7 +46,6 @@ export default function LoginForm() {
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
 
   // One handler for every input: it reads `name` to know which field changed
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -60,9 +66,11 @@ export default function LoginForm() {
 
     setSubmitting(true);
     try {
-      await login({ email: values.email.trim(), password: values.password });
-      // TODO: when the API sets the session cookie, redirect to the account page
-      setLoggedIn(true);
+      const user = await login({ email: values.email.trim(), password: values.password });
+      // TEMPORARY: saves the user locally until the API sets the session cookie
+      setUser(user);
+      // Go back to where the customer came from (e.g. checkout)
+      window.location.assign(getSafeNext());
     } catch (error) {
       if (error instanceof ApiError) {
         // Show the API message as it comes: it is intentionally generic
@@ -71,24 +79,8 @@ export default function LoginForm() {
         // fetch() throws a plain error when the server is unreachable
         setServerError("No pudimos conectar con el servidor. Intenta de nuevo.");
       }
-    } finally {
-      // Runs on success and on failure: always re-enable the button
       setSubmitting(false);
     }
-  }
-
-  if (loggedIn) {
-    return (
-      <div role="status" className="border border-[#EADFC9] bg-white p-6">
-        <p className="font-display text-2xl">¡Bienvenida!</p>
-        <p className="mt-2 text-muted">
-          Esto es una demo: todavía no se guarda la sesión. Pronto estará conectado al servidor.
-        </p>
-        <a href="/" className="mt-4 inline-block text-sm underline">
-          Ir al inicio
-        </a>
-      </div>
-    );
   }
 
   return (
