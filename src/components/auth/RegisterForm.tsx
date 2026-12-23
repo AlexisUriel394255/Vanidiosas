@@ -24,6 +24,15 @@ const INITIAL_VALUES: FormValues = {
   acceptTerms: false,
 };
 
+// Only same-site paths are allowed, so ?next= can never redirect to another website
+function getSafeNext(): string | null {
+  const next = new URLSearchParams(window.location.search).get("next");
+  if (next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\")) {
+    return next;
+  }
+  return null;
+}
+
 // Pure function: receives the values, returns the errors. No side effects.
 // The API validates again; this one only improves the user experience.
 function validate(values: FormValues): FormErrors {
@@ -142,10 +151,20 @@ export default function RegisterForm() {
   }
 
   if (created) {
+    // Keep the original destination so the user returns to it after signing in
+    const next = getSafeNext();
+    const loginHref = next ? `/login?next=${encodeURIComponent(next)}` : "/login";
+
     return (
       <div role="status" className="border border-[#EADFC9] bg-white p-6">
         <p className="font-display text-2xl">¡Cuenta creada!</p>
         <p className="mt-2 text-muted">Ya puedes iniciar sesión con tu correo.</p>
+        <a
+          href={loginHref}
+          className="mt-5 inline-block rounded-full bg-sun px-9 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-[#ffd74a]"
+        >
+          Iniciar sesión
+        </a>
       </div>
     );
   }

@@ -182,17 +182,13 @@ export default function CartDrawer() {
                 <span>Total</span>
                 <span className="font-medium">{formatPrice(total)}</span>
               </div>
-              {/* TODO: turn this into a link to /checkout when that page exists */}
-              <button
-                type="button"
-                disabled
-                className="w-full rounded-full bg-sun px-11 py-4 text-xs font-medium uppercase tracking-[0.22em] text-ink disabled:cursor-not-allowed disabled:opacity-60"
+              {/* The checkout page asks for login when there is no session */}
+              <a
+                href="/checkout"
+                className="block w-full rounded-full bg-sun px-11 py-4 text-center text-xs font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-[#ffd74a]"
               >
                 Finalizar compra
-              </button>
-              <p className="mt-2 text-center text-[13px] text-muted">
-                El pago estará disponible pronto.
-              </p>
+              </a>
             </div>
           )}
         </div>

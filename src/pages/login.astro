@@ -1,6 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LoginForm from '../components/auth/LoginForm.tsx';
+
+// Beta page: hidden in production until the backend is ready
+const showBeta = import.meta.env.PUBLIC_SHOW_BETA === 'true';
+if (!showBeta) return Astro.redirect('/');
 ---
 
 <Layout title="Iniciar sesión | Vanidiosas by Gonsa">
@@ -13,7 +17,7 @@ import LoginForm from '../components/auth/LoginForm.tsx';
       <LoginForm client:load />
 
       <p class="mt-8 text-sm text-muted">
-        ¿No tienes cuenta? <a href="/Register" class="text-ink underline">Crea una</a>
+        ¿No tienes cuenta? <a href="/register" class="text-ink underline">Crea una</a>
       </p>
     </div>
   </section>

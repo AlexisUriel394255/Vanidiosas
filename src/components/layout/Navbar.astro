@@ -1,8 +1,12 @@
 ---
-import { User, Menu, X } from '@lucide/astro';
+import { Menu, X } from '@lucide/astro';
 import SearchDialog from './SearchDialog.tsx';
 import CartDrawer from './CartDrawer.tsx';
+import AccountMenu from './AccountMenu.tsx';
 import products from '../../data/products.json';
+
+// Beta features (account, cart) stay hidden in production until the backend is ready
+const showBeta = import.meta.env.PUBLIC_SHOW_BETA === 'true';
 
 const links = [
   { label: 'Sandalias', href: '/collections/sandalias' },
@@ -38,12 +42,12 @@ const searchItems = products.map((product) => ({
       <!-- React islands: they hydrate when the browser is idle -->
       <SearchDialog client:idle products={searchItems} />
 
-    <!--  <a href="/Register" aria-label="Mi cuenta" class="flex size-11 items-center justify-center">
-        <User size={22} strokeWidth={1.5} />
-      </a> -->
-    <!--
-      <CartDrawer client:idle />
-      -->
+      {showBeta && (
+        <>
+          <AccountMenu client:idle />
+          <CartDrawer client:idle />
+        </>
+      )}
 
       <!-- Mobile menu: native <details>, no JavaScript needed. Hidden from lg screens up. -->
       <details class="group lg:hidden">
