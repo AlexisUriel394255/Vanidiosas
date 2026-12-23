@@ -1,0 +1,145 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+// Each group has a title and a list of question/answer pairs
+const groups = [
+  {
+    title: 'Calzado y compras',
+    items: [
+      {
+        q: '¿Qué hace diferente al calzado VANIDIOSAS?',
+        a: 'Nuestra característica distintiva es la suela amarilla. Diseñamos calzado que combina estilo y comodidad, con plantilla de piel de cerdo, forro antitranspirante y suela antiderrapante. Consulta las características específicas de cada modelo.',
+      },
+      {
+        q: '¿Qué diferencia tiene la línea Bambú de tacón alto?',
+        a: 'Incorpora una media plataforma que reduce la inclinación del pie respecto a un tacón de altura similar sin plataforma. Su diseño busca brindar mayor comodidad al caminar.',
+      },
+      {
+        q: '¿Qué tallas manejan?',
+        a: 'Manejamos tallas mexicanas del 22 al 27, sujetas a disponibilidad de cada modelo y color.',
+      },
+      {
+        q: '¿Cómo sé qué talla elegir?',
+        a: 'Te recomendamos consultar tu talla habitual y, si tienes dudas, escribirnos por WhatsApp antes de comprar. Podemos orientarte según el modelo que te interese.',
+      },
+      {
+        q: '¿Cómo realizo mi pedido?',
+        a: 'En nuestro sitio, www.vanidiosas.com.mx, elige tu modelo, color y talla. Revisa la disponibilidad, el total y las opciones de entrega y pago antes de confirmar. También puedes solicitar atención por WhatsApp.',
+      },
+      {
+        q: '¿Qué formas de pago aceptan?',
+        a: 'Las opciones disponibles se mostrarán al confirmar tu compra. También contamos con la modalidad de pago contra entrega en zonas locales de cobertura, con un anticipo de $100 MXN.',
+      },
+      {
+        q: '¿Puedo solicitar factura?',
+        a: 'Sí. Escríbenos por nuestro canal de atención y proporciona los datos fiscales necesarios para tramitarla.',
+      },
+    ],
+  },
+  {
+    title: 'Envíos y entregas',
+    items: [
+      {
+        q: '¿Hacen envíos a todo México?',
+        a: 'Realizamos envíos nacionales a las zonas de cobertura de nuestras paqueterías. Si tienes dudas sobre tu localidad, compártenos tu código postal.',
+      },
+      {
+        q: '¿El envío tiene algún costo?',
+        a: 'El envío nacional es gratuito desde la compra de un par en zonas de cobertura estándar. Si tu código postal se encuentra en una zona extendida, te cotizaremos la diferencia antes de confirmar tu compra.',
+      },
+      {
+        q: '¿Cuánto tarda en llegar mi pedido?',
+        a: 'El plazo estimado de entrega nacional es de 3 a 8 días hábiles a partir del despacho. La fecha y hora exactas dependen de la paquetería y su ruta de entrega.',
+      },
+      {
+        q: '¿Cómo puedo rastrear mi pedido?',
+        a: 'Una vez despachado, te compartiremos el número de guía para consultar el estado de tu envío.',
+      },
+      {
+        q: '¿Realizan entregas en Guadalajara?',
+        a: 'Sí. La primera entrega en Guadalajara y su zona metropolitana es gratuita, sujeta a cobertura y disponibilidad. Procuramos entregarte el mismo día cuando sea posible o el siguiente día hábil disponible, previa coordinación.',
+      },
+      {
+        q: '¿Cómo funciona el pago contra entrega?',
+        a: 'Solicitamos un anticipo de $100 MXN para programar tu entrega local. Dicho importe se descuenta del total de tu compra y el saldo se paga cuando recibas el calzado.',
+      },
+      {
+        q: '¿Puedo probarme los zapatos antes de pagar al repartidor?',
+        a: 'No contamos con servicio de prueba a domicilio. Elige y confirma previamente tu modelo, color y talla. Si necesitas cambiar de talla, puedes consultar nuestra política de cambios.',
+      },
+      {
+        q: '¿Qué hago si mi pedido no llega o presenta algún problema?',
+        a: 'Escríbenos con tu número de pedido o número de guía. Te acompañaremos en la gestión con la paquetería y daremos seguimiento para resolver la situación conforme a nuestras políticas y tus derechos como consumidor.',
+      },
+    ],
+  },
+  {
+    title: 'Cambios, garantía y atención',
+    items: [
+      {
+        q: '¿Puedo cambiar mi talla si no me queda?',
+        a: 'Sí. Puedes solicitar un cambio voluntario dentro de los 14 días naturales posteriores a la recepción, sujeto a disponibilidad. El calzado debe estar sin uso, limpio, sin daños ni marcas en la suela y con su empaque original. Las promociones y liquidaciones se excluyen únicamente de los cambios voluntarios.',
+      },
+      {
+        q: '¿Quién paga el envío de un cambio?',
+        a: 'Si el cambio se debe a la talla que elegiste, los gastos de envío de ida y vuelta estarán a tu cargo. Si nosotros cometimos un error en el pedido, cubriremos los gastos necesarios para corregirlo.',
+      },
+      {
+        q: '¿Puedo cancelar mi compra o solicitar un reembolso?',
+        a: 'Contáctanos lo antes posible. Las cancelaciones, devoluciones y reembolsos se atienden conforme a nuestra Política de cambios, devoluciones y reembolsos y a los derechos legales aplicables a las compras a distancia.',
+      },
+      {
+        q: '¿Los zapatos tienen garantía?',
+        a: 'Sí. Ofrecemos 90 días naturales de garantía por defectos de fabricación desde la recepción del producto. No cubre desgaste normal, accidentes o daños causados por uso inadecuado.',
+      },
+      {
+        q: '¿Cómo solicito una garantía?',
+        a: 'Envíanos tu número de pedido o comprobante, una descripción del problema y fotografías cuando sea posible. Coordinaremos la revisión y, si procede, la solución correspondiente sin costo de transporte para ti.',
+      },
+      {
+        q: '¿Manejan precios de medio mayoreo y mayoreo?',
+        a: 'Sí. Contamos con opciones de medio mayoreo y mayoreo para compras del mismo estilo y color. Consulta por WhatsApp las cantidades, precios y existencias disponibles.',
+      },
+    ],
+  },
+];
+
+const whatsapp = (import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined) ?? '5213320663472';
+---
+
+<LegalLayout title="Preguntas frecuentes">
+  <p class="text-muted">
+    Resolvemos tus dudas para que elijas tus próximos zapatos con confianza y disfrutes tu compra.
+  </p>
+
+  {/* Native <details> elements: they open and close without JavaScript */}
+  {groups.map((group) => (
+    <section>
+      <h2>{group.title}</h2>
+      <div class="border-t border-[#EADFC9]">
+        {group.items.map((item) => (
+          <details class="group border-b border-[#EADFC9] py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <span aria-hidden="true" class="text-xl leading-none text-sun-deep group-open:hidden">+</span>
+              <span aria-hidden="true" class="hidden text-xl leading-none text-sun-deep group-open:inline">−</span>
+            </summary>
+            <p class="mb-0 mt-3 text-muted">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <h2>¿Cómo puedo comunicarme con VANIDIOSAS?</h2>
+  <p>
+    Escríbenos por WhatsApp al 33 2066 3472 o al correo{' '}
+    <a href="mailto:clientesvanidiosas@gmail.com">clientesvanidiosas@gmail.com</a>. Con gusto te ayudaremos a
+    elegir tu modelo, consultar disponibilidad o dar seguimiento a tu compra.
+  </p>
+  <p>
+    <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+    ·{' '}
+    <a href="/contacto">Más datos de contacto</a>
+  </p>
+</LegalLayout>

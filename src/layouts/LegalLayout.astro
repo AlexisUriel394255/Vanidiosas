@@ -1,0 +1,32 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  updated?: string;
+}
+
+const { title, updated } = Astro.props;
+---
+
+<Layout title={`${title} | Vanidiosas by Gonsa`}>
+  <section class="bg-bone">
+    <div class="mx-auto max-w-[820px] px-8 py-16">
+
+      <nav aria-label="Breadcrumb" class="mb-8 text-[13px] text-muted">
+        <a href="/" class="hover:text-ink">Inicio</a>
+        <span class="mx-2">/</span>
+        <span class="text-ink">{title}</span>
+      </nav>
+
+      <h1 class="font-display text-4xl font-medium md:text-5xl">{title}</h1>
+      <div class="mb-4 mt-3.5 h-[3px] w-16 bg-sun"></div>
+      {updated && <p class="mb-10 text-sm text-muted">Última actualización: {updated}</p>}
+
+      <!-- Basic text styles for the legal content (no typography plugin installed) -->
+      <div class="[&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-medium [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-medium [&_p]:mb-4 [&_p]:leading-7 [&_a]:underline [&_a]:decoration-sun-deep [&_a]:underline-offset-2 [&_a:hover]:text-sun-deep">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Layout>
