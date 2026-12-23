@@ -4,7 +4,7 @@ import ProductGallery from '../../components/product/ProductGallery.tsx';
 import ProductPurchase from '../../components/product/ProductPurchase.tsx';
 import ProductDetails from '../../components/product/ProductDetails.astro';
 import Recommendations from '../../components/product/Recommendations.astro';
-import ProductReviews from '../../components/product/ProductReviews.tsx';
+import ProductReviews from '../../components/product/ProductReviews.astro';
 import products from '../../data/products.json';
 import { formatPrice } from '../../utils/format';
 import { buildDetails } from '../../utils/product-details';
@@ -84,7 +84,7 @@ const showBeta = import.meta.env.PUBLIC_SHOW_BETA === 'true';
 
     <!-- Both sections live below the grid, inside the same container -->
     <Recommendations currentSlug={product.slug} category={product.category} />
-    {showBeta && <ProductReviews client:load productSlug={product.slug} />}
+    {showBeta && <ProductReviews productSlug={product.slug} />}
 
   </section>
 </Layout>
