@@ -19,14 +19,9 @@ export class ApiError extends Error {
 }
 
 export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  // FormData (file uploads) needs the browser to set its own Content-Type with the boundary
-  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
-
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
-    headers: isFormData
-      ? options.headers
-      : { "Content-Type": "application/json", ...options.headers },
+    headers: { "Content-Type": "application/json", ...options.headers },
     // Lets the browser send and receive the HttpOnly session cookie (needed for login later)
     credentials: "include",
   });

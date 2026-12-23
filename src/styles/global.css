@@ -13,9 +13,11 @@
     --color-sun:#f8c81c;
     --color-bone:#f5f0e6;
     --color-sun-deep:#b98200;
+    
+
 
     /* Typography */
-    --font-display: "Italiana", serif;
+    --font-display: "Birthstone Bounce", cursive;
     --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -25,10 +27,5 @@
     }
     body{
         -webkit-font-smoothing:antialiased;
-    }
-    /* Italiana only has a regular weight: avoid the browser faking bold */
-    .font-display{
-        font-weight: 400;
-        font-synthesis: none;
     }
 }
