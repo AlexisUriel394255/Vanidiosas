@@ -1,0 +1,40 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const whatsapp = (import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined) ?? '5213320663472';
+---
+
+<LegalLayout title="Contacto y atención a clientas">
+  <p>
+    ¿Tienes dudas sobre un modelo, una talla o tu pedido? Escríbenos, con gusto te ayudamos.
+  </p>
+
+  <h2>Atención a clientas</h2>
+  <p>
+    WhatsApp:{' '}
+    <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">33 2066 3472</a>
+    <br />
+    Correo:{' '}
+    <a href="mailto:clientesvanidiosas@gmail.com">clientesvanidiosas@gmail.com</a>
+  </p>
+  <p class="text-sm text-muted">
+    Si tu mensaje es sobre un pedido, incluye tu número de pedido o de guía para atenderte más rápido.
+  </p>
+
+  <h2>Datos del proveedor</h2>
+  <p>
+    VANIDIOSAS es la marca comercial operada por Intermediaria Sagon, S. de R.L. de C.V.
+    <br />
+    RFC: ISA161104EJ5
+    <br />
+    Calle Volcán Tolimán núm. 5596, colonia Huentitán el Bajo, Guadalajara, Jalisco, C.P. 44250, México.
+  </p>
+
+  <h2>Información útil</h2>
+  <ul class="list-disc space-y-2 pl-6">
+    <li><a href="/cambios-y-devoluciones">Cambios, devoluciones y reembolsos</a></li>
+    <li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li>
+    <li><a href="/terminos">Términos y condiciones</a></li>
+    <li><a href="/privacidad">Aviso de privacidad</a></li>
+  </ul>
+</LegalLayout>
