@@ -1,5 +1,5 @@
 ---
-const heroImage = '/images/products/10161-charol-azul-marino/10161-charol-azul-marino-7.webp';
+// Hero video lives in /public/videos; poster is the fallback image
 ---
 <section class="relative overflow-hidden bg-linear-to-br from-[#FBF8F1] to-bone text-ink">
   <div
@@ -29,12 +29,22 @@ const heroImage = '/images/products/10161-charol-azul-marino/10161-charol-azul-m
       </a>
     </div>
 
-    <!-- Column 2: image -->
+    <!-- Column 2: video -->
     <div class="relative mx-auto h-[320px] w-full max-w-[340px] lg:mr-7 lg:h-[400px] lg:max-w-[360px] lg:justify-self-end">
       <div class="absolute inset-0 -translate-y-5 translate-x-5 rounded-t-full bg-sun" aria-hidden="true"></div>
 
       <div class="relative h-full overflow-hidden rounded-t-full border border-[#EADFC9] bg-linear-to-b from-white to-[#FFF4CC]">
-        <img src={heroImage} alt="Sandalia negra de tacón ancho con suela amarilla" class="size-full object-contain mix-blend-multiply" />
+        <video
+          class="size-full object-cover"
+          src="/videos/video-hero.mp4"
+          poster="/images/video-hero-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Zapatilla negra de charol con suela amarilla girando"
+        ></video>
       </div>
 
       <div class="absolute -left-4 bottom-11 flex items-center gap-2.5 border border-[#EADFC9] bg-white px-4 py-3 text-[13px] shadow-lg lg:-left-8">
